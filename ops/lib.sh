@@ -19,10 +19,22 @@ case "$TRANSFER_DIR" in /*) ;; *) TRANSFER_DIR="$ROOT/$TRANSFER_DIR" ;; esac
 mkdir -p "$STATE/ssh" "$STATE/ask" 2>/dev/null
 chmod 700 "$STATE/ssh" 2>/dev/null
 
+# ssh 연결 재사용 소켓. Unix 소켓 경로는 108바이트 제한이 있어서, 프로젝트 폴더가 깊으면
+# $STATE/ssh 아래에 둘 수 없습니다. 그래서 짧은 /tmp/hub-ssh-<UID>/<PROJECT>/ 에 둡니다.
+# 공용 /tmp 이므로 폴더 주인이 나이고 권한이 700 일 때만 씁니다.
+CM_BASE="/tmp/hub-ssh-$(id -u)"
+CM_DIR="$CM_BASE/$PROJECT"
+for d in "$CM_BASE" "$CM_DIR"; do
+  [ -e "$d" ] || mkdir -m 700 "$d" 2>/dev/null
+  if [ -L "$d" ] || [ ! -d "$d" ] || [ "$(stat -c '%u %a' "$d")" != "$(id -u) 700" ]; then
+    echo "오류: ssh 소켓 폴더 $d 가 없거나, 주인이 내가 아니거나, 권한이 700 이 아닙니다. 확인 후 지우거나 고치세요." >&2; exit 1
+  fi
+done
+
 # 전용 ssh 설정과 known_hosts를 씁니다 (~/.ssh 는 건드리지 않음). 연결은 10분간 재사용합니다.
 SSH_OPTS=(-F "$CONF/ssh_config" -o BatchMode=yes -o ConnectTimeout=10
   -o ServerAliveInterval=15 -o ServerAliveCountMax=3
-  -o ControlMaster=auto -o "ControlPath=$STATE/ssh/cm-%C" -o ControlPersist=10m
+  -o ControlMaster=auto -o "ControlPath=$CM_DIR/cm-%C" -o ControlPersist=10m
   -o "UserKnownHostsFile=$STATE/ssh/known_hosts" -o StrictHostKeyChecking=accept-new)
 RSYNC_RSH="ssh ${SSH_OPTS[*]}"
 
