@@ -1,0 +1,29 @@
+# GPU 서버 하나의 설정입니다.
+# 이 파일을 복사해서 config/servers/<서버 이름>.conf 로 저장하면 서버가 등록됩니다.
+#   cp config/servers/example.conf.sample config/servers/gpu1.conf
+# 파일 이름(gpu1)이 모든 명령에서 쓰는 서버 이름이고, 그 서버의 브랜치 이름(srv/gpu1)이 됩니다.
+# 경로에는 공백을 넣지 마세요.
+
+# config/ssh_config 에 적은 Host 이름 (생략하면 서버 이름과 같다고 봅니다)
+SSH_HOST=gpu1
+
+# GPU 서버에서 이 구성이 쓰는 개인 디렉터리 (작음). 실제로는 그 아래 <PROJECT>/ 에 코드 작업본(repo/), 스크립트(bin/), 규칙, 감시 상태가 생깁니다.
+# 여러 프로젝트가 같은 값을 써도 프로젝트 이름으로 나뉩니다.
+REMOTE_BASE=/home/<계정>/hub
+
+# 실험 결과 디렉터리. 체크포인트가 쌓이므로 용량이 큰 디스크의 개인 디렉터리로 정합니다. 실제로는 그 아래 <PROJECT>/ 를 씁니다.
+RUNS_ROOT=/data/<계정>/runs
+
+# 그 서버에서 Claude Code를 실행하는 명령. 비대화형 ssh에서는 alias와 PATH가 적용되지 않으므로 절대 경로로 씁니다.
+# (그 서버에서 `command -v claude` 로 경로 확인)
+# 설정 폴더를 따로 쓰면 앞에 붙입니다: CLAUDE_CMD='CLAUDE_CONFIG_DIR=/home/<계정>/my_claude /home/<계정>/.local/bin/claude'
+CLAUDE_CMD='/home/<계정>/.local/bin/claude'
+
+# 정기 점검에 쓸 모델 (가벼운 모델 권장)
+REVIEW_MODEL=sonnet
+
+# ops/ask.sh 한 번의 시간 제한(분)
+ASK_TIMEOUT_MIN=30
+
+# 동기화 후 확인 실행(.server/smoke.sh)의 시간 제한(초)
+SMOKE_TIMEOUT=600

@@ -1,0 +1,38 @@
+# 감시 기준 기본값 (GPU 서버의 watch.py 가 읽음).
+# 실행마다 바꾸려면 main 에서 `ops/run.sh ... --mon KEY=VALUE` 또는 실행 중 `ops/monitor.sh <서버> <실행> KEY=VALUE`.
+# 실행별 값은 RUN_DIR/monitor.conf 에 저장되고 이 파일보다 우선합니다.
+
+# heartbeat / metrics.jsonl / 로그가 이 시간(분) 이상 갱신되지 않으면 STALLED
+STALE_MIN=15
+
+# 1이면 정상 종료(DONE)인데 metrics.json / metrics.jsonl 이 없거나 NaN·Inf 가 있을 때 경고
+REQUIRE_METRICS=1
+
+# metrics.jsonl 마지막 줄에서 NaN·Inf 를 검사할 키 (공백으로 구분)
+NAN_KEYS="loss grad_norm"
+
+# loss 가 직전 WINDOW 개 값의 중앙값보다 LOSS_SPIKE_X 배 이상 커지면 LOSS_SPIKE
+LOSS_KEY=loss
+LOSS_SPIKE_X=3
+
+# grad_norm 이 직전 중앙값의 GRAD_SPIKE_X 배 이상이거나 GRAD_MAX(0이면 끔)를 넘으면 GRAD_SPIKE
+GRAD_KEY=grad_norm
+GRAD_SPIKE_X=10
+GRAD_MAX=0
+
+# step 당 시간이 평소(중앙값)의 SLOW_X 배 이상이면 SLOW
+SLOW_X=2.5
+
+# 급등 판정에 쓰는 직전 값 개수, 판정을 시작하는 최소 값 개수, 처음 몇 step 은 판정하지 않음
+WINDOW=50
+MIN_POINTS=20
+WARMUP_STEPS=100
+
+# stdout.log / stderr.log 에 새로 나온 줄 중 이 정규식(Python, 대소문자 무시)에 맞으면 LOG_WARN
+LOG_PATTERNS='CUDA out of memory|NCCL.{0,40}(error|timeout)|gradient overflow|loss.{0,20}\bnan\b|Traceback \(most recent call last\)'
+
+# 같은 종류의 경고(급등, 로그)를 다시 알리기까지 최소 간격(분)
+COOLDOWN_MIN=30
+
+# 정기 점검 간격(분). 0이면 끔. 실행 중 main 에서 ops/monitor.sh <서버> <실행> review=60 으로 켬
+REVIEW_EVERY_MIN=0

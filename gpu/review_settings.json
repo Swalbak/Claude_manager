@@ -1,0 +1,40 @@
+{
+ "permissions": {
+  "additionalDirectories": [
+   "__RUNS__"
+  ],
+  "allow": [
+   "Read(/__HUB__/**)",
+   "Read(/__RUNS__/**)",
+   "Grep",
+   "Glob",
+   "Bash(python3 bin/metrics_summary.py:*)",
+   "Bash(python3 __HUB__/bin/metrics_summary.py:*)",
+   "Bash(ls:*)",
+   "Bash(cat:*)",
+   "Bash(head:*)",
+   "Bash(tail:*)",
+   "Bash(grep:*)",
+   "Bash(wc:*)",
+   "Bash(stat:*)",
+   "Bash(find:*)",
+   "Bash(du:*)",
+   "Bash(df:*)",
+   "Bash(free:*)",
+   "Bash(ps:*)",
+   "Bash(pgrep:*)",
+   "Bash(nvidia-smi:*)",
+   "Bash(diff:*)"
+  ],
+  "deny": [
+   "Read(/__HUB__/secrets/**)",
+   "Edit",
+   "Write",
+   "NotebookEdit",
+   "Bash(rm:*)",
+   "Bash(kill:*)",
+   "Bash(git commit:*)",
+   "Bash(git push:*)"
+  ]
+ }
+}

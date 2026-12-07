@@ -1,0 +1,9 @@
+# 실행 중 상태 (ssh 소켓, ask 기록)
+state/
+# 비밀 정보
+config/secrets/
+config/keys/
+# 공통 코드 저장소는 따로 관리
+repo/
+# 가져온 결과
+results/

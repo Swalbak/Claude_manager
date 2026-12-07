@@ -1,0 +1,60 @@
+# 이 저장소에는 공통 도구만 올립니다. 프로젝트, 접속 정보, 비밀 정보, 실행 결과는 올리지 않습니다.
+
+# ── 프로젝트 폴더 (기본 위치는 이 폴더 바깥의 ../projects. 실수로 안에 만든 경우 대비)
+projects/
+/config/
+/NOTES.md
+
+# ── 실행 중 생기는 것
+state/
+results/
+repo/
+runs/
+_imports/
+_debug/
+_smoke/
+*.log
+__pycache__/
+*.pyc
+
+# ── 서버 접속 정보 (예시 파일만 올림)
+**/config/servers/*.conf
+known_hosts*
+hub.env
+
+# ── 비밀 정보: 키, 인증서, 토큰, 웹훅
+**/config/secrets/*
+**/config/keys/*
+**/secrets/
+*.pem
+*.key
+*.ppk
+*.p12
+*.pfx
+*.crt
+id_rsa*
+id_ed25519*
+id_ecdsa*
+*_key
+*_key.pub
+webhook
+*webhook*.txt
+*.token
+.env
+.env.*
+credentials*.json
+*.secret
+
+# ── Claude Code 개인 설정과 기록
+.claude/settings.local.json
+**/.claude/settings.local.json
+.claude/projects/
+.claude/todos/
+.claude/*.jsonl
+CLAUDE.local.md
+
+# ── 편집기, OS
+.vscode/
+.idea/
+.DS_Store
+*.swp

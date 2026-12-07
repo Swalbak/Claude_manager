@@ -1,0 +1,28 @@
+# GPU 서버 접속 정보. ops/*.sh 가 `ssh -F config/ssh_config` 로만 읽습니다 (~/.ssh/config 는 건드리지 않음).
+# 서버마다 Host 블록 하나. Host 이름을 config/servers/<서버>.conf 의 SSH_HOST 에 적습니다.
+# 접속 확인: ssh -F config/ssh_config gpu1 hostname
+#
+# 키: 비밀번호 대신 키로 접속할 수 있어야 합니다 (스크립트가 사람 없이 접속하므로).
+#   - 기존 키를 그 서버에 한 번 등록:  ssh-copy-id -i ~/.ssh/id_ed25519.pub 계정@주소
+#   - 관리자에게 .pem 을 받았다면:    config/keys/ 에 두고 chmod 600, IdentityFile 로 지정
+#
+# Host gpu1
+#     HostName 10.0.0.11
+#     User <계정>
+#     Port 22
+#     IdentityFile ~/.ssh/id_ed25519
+#     IdentitiesOnly yes
+#
+# Host gpu2
+#     HostName gpu2.example.ac.kr
+#     User <계정>
+#     IdentityFile <프로젝트 폴더>/config/keys/gpu2.pem
+#     IdentitiesOnly yes
+#
+# 게이트웨이(점프 서버)를 거쳐야 하는 경우
+# Host gpu3
+#     HostName 192.168.0.30
+#     User <계정>
+#     ProxyJump gateway
+#     IdentityFile ~/.ssh/id_ed25519
+#     IdentitiesOnly yes
